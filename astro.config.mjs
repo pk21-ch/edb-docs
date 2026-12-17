@@ -36,6 +36,7 @@ export default defineConfig({
           items: [
             { label: "Hauptexperte/in", slug: "checklists/hex" },
             { label: "Nebenexperte/in", slug: "checklists/nex" },
+            { label: "Validationsexperte/in", slug: "checklists/vex" },
             { label: "Verantwortliche Fachkraft", slug: "checklists/vf" },
           ],
         },
