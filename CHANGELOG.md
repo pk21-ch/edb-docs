@@ -1,5 +1,11 @@
 # edb-docs
 
+## 0.0.15
+
+### Patch Changes
+
+- f0db937: Fix deployment workflow.
+
 ## 0.0.14
 
 ### Patch Changes
