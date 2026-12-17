@@ -1,5 +1,11 @@
 # edb-docs
 
+## 0.0.16
+
+### Patch Changes
+
+- 5ede0db: Fix deployment workflow.
+
 ## 0.0.15
 
 ### Patch Changes
