@@ -1,5 +1,11 @@
 # edb-docs
 
+## 0.0.14
+
+### Patch Changes
+
+- 664462a: Fix deployment workflow.
+
 ## 0.0.13
 
 ### Patch Changes
