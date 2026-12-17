@@ -1,11 +1,7 @@
 name: Deploy
 
 on:
-  workflow_call:
-    inputs:
-      ref:
-        required: true
-        type: string
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -29,7 +25,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
         with:
-          ref: ${{ inputs.ref }}
+          ref: ${{ github.ref }}
           fetch-depth: 0
           filter: tree:0
           # Fetch all history for tags

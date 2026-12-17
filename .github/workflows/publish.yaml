@@ -50,12 +50,15 @@ jobs:
 
   deploy-to-static-file-host:
     name: Deploy to Static File Host
-    uses: ./.github/workflows/deploy.yaml
+    runs-on: ubuntu-latest
     needs: publish
     permissions:
-      contents: read
-      pages: write
-      id-token: write
-    with:
-      ref: ${{ needs.publish.outputs.ref }}
+      actions: write
     if: ${{ needs.publish.outputs.published }}
+    steps:
+      - name: Dispatch deployment
+        run: gh workflow run deploy.yaml --ref "$DEPLOY_REF"
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+          DEPLOY_REF: ${{ needs.publish.outputs.ref }}
