@@ -7,15 +7,14 @@ on:
     branches:
       - main
 
-permissions:
-  contents: write
-  pull-requests: write
-
 jobs:
   publish:
     if: github.event.pull_request.merged == true && github.event.pull_request.head.ref == 'changeset-release/main'
     name: Publish
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -53,6 +52,10 @@ jobs:
     name: Deploy to Static File Host
     uses: ./.github/workflows/deploy.yaml
     needs: publish
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
     with:
       ref: ${{ needs.publish.outputs.ref }}
     if: ${{ needs.publish.outputs.published }}
